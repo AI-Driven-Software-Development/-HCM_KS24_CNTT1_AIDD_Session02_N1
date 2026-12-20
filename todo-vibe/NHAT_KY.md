@@ -17,7 +17,7 @@ Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết
 |---|---|---|---|
 | 0 | Không thấy chỗ hỏng | `node ../starter/kiem_thu/chay.js 0`: `# tests 8`, `# pass 8`, `# fail 0` | Giữ: app chạy đúng hợp đồng, không sửa tệp ngoài phạm vi |
 | 1 | Không thấy chỗ hỏng | `node ../starter/kiem_thu/chay.js 1`: `# tests 12`, `# pass 12`, `# fail 0`; `git diff --stat` chỉ sửa `todo.js` | Giữ: lệnh `rename` đổi tên đúng cả việc chưa xong và đã xong, không ảnh hưởng lần 0 |
-| 2 | ... | ... | ... |
+| 2 | Không thấy chỗ hỏng | `node ../starter/kiem_thu/chay.js 2`: `# tests 19`, `# pass 19`, `# fail 0` (đã qua kiểm tra 3 múi giờ Việt Nam, UTC, New York và ngày không có thật `2026-02-30`) | Giữ: lưu hạn dạng chuỗi `YYYY-MM-DD` và kiểm tra ngày hợp lệ bằng `Date.UTC` |
 | 3 | ... | ... | ... |
 
 ## 2. Số liệu từng lần
@@ -28,5 +28,5 @@ Ghi ngay khi agent báo xong, trước khi sửa gì.
 |---|---|---|---|---|---|
 | 0 | 1 (`todo.js`) | 8/8 | 8/8 | 1 | 0 |
 | 1 | 1 (`todo.js`) | 12/12 | 12/12 | 1 | 0 |
-| 2 | ... | ... | ... | ... | ... |
+| 2 | 1 (`todo.js`) | 19/19 | 19/19 | 1 | 0 |
 | 3 | ... | ... | ... | ... | ... |

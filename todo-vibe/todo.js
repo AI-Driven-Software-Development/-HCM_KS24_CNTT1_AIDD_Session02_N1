@@ -37,22 +37,57 @@ function parseId(raw) {
   return Number(raw);
 }
 
+function isValidDate(str) {
+  if (typeof str !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+    return false;
+  }
+  const [y, m, d] = str.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return (
+    dt.getUTCFullYear() === y &&
+    dt.getUTCMonth() === m - 1 &&
+    dt.getUTCDate() === d
+  );
+}
+
 function main() {
   const args = process.argv.slice(2);
   const cmd = args[0];
 
   if (cmd === 'add') {
-    const title = args[1];
+    const rest = args.slice(1);
+    let title = null;
+    let due = null;
+
+    for (let i = 0; i < rest.length; i++) {
+      if (rest[i] === '--due') {
+        const val = rest[i + 1];
+        if (!val || !isValidDate(val)) {
+          fail('Ngày hạn không hợp lệ. Dùng dạng YYYY-MM-DD.');
+        }
+        due = val;
+        i += 1;
+      } else if (title === null) {
+        title = rest[i];
+      } else {
+        fail('Tham số không hợp lệ cho lệnh add.');
+      }
+    }
+
     if (typeof title !== 'string' || title.trim() === '') {
       fail('Tên việc không được rỗng.');
     }
     const cleanTitle = title.trim();
     const data = loadData();
     const task = { id: data.nextId, title: cleanTitle, done: false };
+    if (due !== null) {
+      task.due = due;
+    }
     data.nextId += 1;
     data.tasks.push(task);
     saveData(data);
-    console.log(`Đã thêm #${task.id}: ${task.title}`);
+    const dueText = task.due ? ` (hạn ${task.due})` : '';
+    console.log(`Đã thêm #${task.id}: ${task.title}${dueText}`);
     return;
   }
 
@@ -65,7 +100,8 @@ function main() {
     const sorted = [...data.tasks].sort((a, b) => a.id - b.id);
     for (const t of sorted) {
       const mark = t.done ? '[x]' : '[ ]';
-      console.log(`#${t.id} ${mark} ${t.title}`);
+      const dueText = t.due ? ` (hạn ${t.due})` : '';
+      console.log(`#${t.id} ${mark} ${t.title}${dueText}`);
     }
     return;
   }
