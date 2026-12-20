@@ -83,7 +83,24 @@ function main() {
     return;
   }
 
-  fail('Lệnh không hợp lệ. Cách dùng: node todo.js <add|list|done> [tham số]');
+  if (cmd === 'rename') {
+    const id = parseId(args[1]);
+    const newTitle = args[2];
+    if (typeof newTitle !== 'string' || newTitle.trim() === '') {
+      fail('Tên việc mới không được rỗng.');
+    }
+    const data = loadData();
+    const task = data.tasks.find(t => t.id === id);
+    if (!task) {
+      fail(`Không tìm thấy việc #${id}.`);
+    }
+    task.title = newTitle.trim();
+    saveData(data);
+    console.log(`Đã đổi tên #${task.id}: ${task.title}`);
+    return;
+  }
+
+  fail('Lệnh không hợp lệ. Cách dùng: node todo.js <add|list|done|rename> [tham số]');
 }
 
 main();
