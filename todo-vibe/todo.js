@@ -136,7 +136,20 @@ function main() {
     return;
   }
 
-  fail('Lệnh không hợp lệ. Cách dùng: node todo.js <add|list|done|rename> [tham số]');
+  if (cmd === 'delete') {
+    const id = parseId(args[1]);
+    const data = loadData();
+    const idx = data.tasks.findIndex(t => t.id === id);
+    if (idx === -1) {
+      fail(`Không tìm thấy việc #${id}.`);
+    }
+    const [removed] = data.tasks.splice(idx, 1);
+    saveData(data);
+    console.log(`Đã xóa #${removed.id}: ${removed.title}`);
+    return;
+  }
+
+  fail('Lệnh không hợp lệ. Cách dùng: node todo.js <add|list|done|rename|delete> [tham số]');
 }
 
 main();
